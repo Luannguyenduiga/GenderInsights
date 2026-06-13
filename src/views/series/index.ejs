@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi-VN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <meta name="description" content="Khám phá các series video, podcast và bài viết về giáo dục giới tính." />
+    <meta name="author" content="Gender Insights" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Series | Gender Insights" />
+    <meta property="og:description" content="Khám phá các series video, podcast và bài viết về giáo dục giới tính." />
+    <meta property="og:image" content="photos/brands/gender-insights.svg" />
+    <meta property="og:image:alt" content="Gender Insights" />
+    <title>Gender Insights | Series</title>
+    <link rel="shortcut icon" href="photos/brands/gender-insights.ico" type="image/x-icon" />
+    <link rel="preload" href="/css/components/main.css" as="style" />
+    <link rel="preload" href="/css/components/bases.css" as="style" />
+    <link rel="preload" href="/fonts/Montserrat/Montserrat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Montserrat/Montserrat.woff" as="font" type="font/woff" crossorigin />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+        integrity="sha256-5uKiXEwbaQh9cgd2/5Vp6WmMnsUr3VZZw0a8rKnOKNU=" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="/css/components/bases.css" />
+    <link rel="stylesheet" href="/css/components/main.css" />
+    <link rel="stylesheet" href="/fonts/index.css" />
+    <link rel="stylesheet" href="/css/components/radial-menu.css" />
+    <link rel="stylesheet" href="/css/series.css" />
+
+    <link rel="alternate" href="https://gender-insights.vercel.app/series" hreflang="vi-VN" />
+    <link rel="canonical" href="https://gender-insights.vercel.app/series" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body,
+        input,
+        select,
+        button {
+            font-family: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+    </style>
+    <script>
+        const preferredTheme = ['light', 'dark'].includes(localStorage.theme) ? localStorage.theme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', preferredTheme);
+    </script>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <div class="container">
+                <section id="series-carousel" class="splide series-carousel" aria-label="Nội dung nổi bật">
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            <% const heroPosts=(typeof posts !=='undefined' && posts.length> 0) ? posts.slice(0, 3) :
+                                [];
+                                %>
+                                <% if (heroPosts.length> 0) { %>
+                                    <% heroPosts.forEach(post=> { %>
+                                        <%
+                                            const seed = (post.slug || '').split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                                            const mockViews = 550 + (seed % 441);
+                                            const randomFloat = (Math.sin(seed) + 1) / 2;
+                                            let mockRating = 4.5 + (randomFloat * 0.5); 
+                                            mockRating = Math.round(mockRating * 10) / 10;
+                                            if (mockRating > 5) mockRating = 5;
+                                            const mockTotalRatings = Math.floor(mockViews / 10) + (seed % 50);
+                                        %>
+                                        <li class="splide__slide">
+                                            <div class="slide-item">
+                                                <a href="/series/<%= post.slug %>" title="<%= post.title %>"
+                                                    style="position: absolute; inset: 0; z-index: 2; cursor: pointer;">
+                                                </a>
+                                                <img src="<%= post.thumbnail %>" class="slide-image super-sharp"
+                                                    alt="<%= post.title %>" loading="eager" decoding="async" />
+                                                <div class="slide-gradient"></div>
+                                                <div class="hero-slide-top-tags">
+                                                    <div class="hero-slide-category-container">
+                                                        <% let badgeClass='bg-article' ; %>
+                                                            <% if (post.category==='Podcast' ) badgeClass='bg-podcast' ;
+                                                                %>
+                                                                <% if (post.category==='Video' ) badgeClass='bg-video' ;
+                                                                    %>
+                                                                    <span
+                                                                        class="hero-slide-category-tag <%= badgeClass %>">
+                                                                        <%= post.category %>
+                                                                    </span>
+                                                    </div>
+                                                    <span class="hero-slide-date-tag">
+                                                        <%= post.displayDate || post.date %>
+                                                    </span>
+                                                </div>
+
+                                                <div class="hero-slide-body">
+                                                    <div class="hero-slide-stats">
+                                                        <span>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                height="16" fill="currentColor" class="bi bi-eye-fill"
+                                                                viewBox="0 0 16 16">
+                                                                <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0">
+                                                                </path>
+                                                                <path
+                                                                    d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7">
+                                                                </path>
+                                                            </svg>
+                                                        </span>
+                                                        <span class="hero-slide-views">
+                                                            <%= mockViews %>
+                                                                lượt xem
+                                                        </span>
+                                                        <span class="hero-slide-separator">/</span>
+                                                        <div class="hero-slide-rating">
+                                                            <div class="flex items-center star-rating-container">
+                                                                <% for(let i=1; i<=5; i++) { %>
+                                                                    <% if (i <= Math.floor(mockRating)) { %>
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#fbbf24" class="icon-sm" viewBox="0 0 16 16">
+                                                                            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                                        </svg>
+                                                                    <% } else if (i === Math.ceil(mockRating) && mockRating % 1 >= 0.3) { %>
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="icon-sm">
+                                                                            <defs>
+                                                                                <linearGradient id="half-star-series-hero-<%= post.slug %>-<%= i %>">
+                                                                                    <stop offset="50%" stop-color="#fbbf24"/>
+                                                                                    <stop offset="50%" stop-color="#e5e7eb"/>
+                                                                                </linearGradient>
+                                                                            </defs>
+                                                                            <path fill="url(#half-star-series-hero-<%= post.slug %>-<%= i %>)" d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                                        </svg>
+                                                                    <% } else { %>
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#e5e7eb" class="icon-sm" viewBox="0 0 16 16">
+                                                                            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                                        </svg>
+                                                                    <% } %>
+                                                                <% } %>
+                                                            </div>
+                                                            <span class="hero-slide-rating-count">(<%= mockTotalRatings %>)</span>
+                                                        </div>
+                                                    </div>
+                                                    <a href="/series/<%= post.slug %>" title="<%= post.title %>">
+                                                        <h1 class="hero-slide-title">
+                                                            <%= post.title %>
+                                                        </h1>
+                                                    </a>
+                                                    <p class="hero-slide-description">
+                                                        <%= post.description %>
+                                                    </p>
+                                                </div>
+
+                                                <div class="share-wrapper slide-share-wrapper">
+                                                    <button class="slide-share-button" title="Chia sẻ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                            fill="currentColor" viewBox="0 0 512 512">
+                                                            <path
+                                                                d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z" />
+                                                        </svg>
+                                                    </button>
+                                                    <!-- Radial Menu -->
+                                                    <div class="radial-share-menu">
+                                                        <div class="radial-backdrop"></div>
+                                                        <div class="radial-track">
+                                                            <!-- Facebook -->
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="facebook" data-slug="<%= post.slug %>"
+                                                                data-title="<%= post.title %>" title="Facebook">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor"
+                                                                    class="bi bi-facebook" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                                                                </svg>
+                                                            </a>
+                                                            <!-- Messenger -->
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="messenger" data-slug="<%= post.slug %>"
+                                                                data-title="<%= post.title %>" title="Messenger">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor"
+                                                                    class="bi bi-messenger" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M0 7.76C0 3.301 3.493 0 8 0s8 3.301 8 7.76-3.493 7.76-8 7.76c-.81 0-1.586-.107-2.316-.307a.64.64 0 0 0-.427.03l-1.588.702a.64.64 0 0 1-.898-.566l-.044-1.423a.64.64 0 0 0-.215-.456C.956 12.108 0 10.092 0 7.76m5.546-1.459-2.35 3.728c-.225.358.214.761.551.506l2.525-1.916a.48.48 0 0 1 .578-.002l1.869 1.402a1.2 1.2 0 0 0 1.735-.32l2.35-3.728c.226-.358-.214-.761-.551-.506L9.728 7.381a.48.48 0 0 1-.578.002L7.281 5.98a1.2 1.2 0 0 0-1.735.32z" />
+                                                                </svg>
+                                                            </a>
+                                                            <!-- Twitter/X -->
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="twitter" data-slug="<%= post.slug %>"
+                                                                data-title="<%= post.title %>" title="Twitter">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor"
+                                                                    class="bi bi-twitter-x" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                                                                </svg>
+                                                            </a>
+                                                            <!-- Copy Link -->
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="copy" data-slug="<%= post.slug %>"
+                                                                data-title="<%= post.title %>"
+                                                                title="Sao chép liên kết">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor" class="bi bi-copy"
+                                                                    viewBox="0 0 16 16">
+                                                                    <path fill-rule="evenodd"
+                                                                        d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
+                                                                </svg>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <li class="splide__slide">
+                                                    <div class="slide-item">
+                                                        <img src="/photos/placeholder-m6a0q.png" class="slide-image">
+                                                        <div class="slide-gradient"></div>
+                                                        <div class="hero-slide-body">
+                                                            <h1 class="hero-slide-title">Chưa có bài viết nào</h1>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <% } %>
+                        </ul>
+                    </div>
+                </section>
+                <div class="main-layout-grid">
+                    <section class="main-column">
+
+                        <div class="filter-bar-container" style="justify-content: space-between; align-items: center;">
+                            <div class="filter-bar no-scrollbar">
+                                <button class="filter-button filter-button-active">
+                                    Tất Cả
+                                </button>
+                                <button class="filter-button filter-button-inactive">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                        </path>
+                                    </svg>
+                                    <span>Bài Viết</span>
+                                </button>
+                                <button class="filter-button filter-button-inactive">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Video</span>
+                                </button>
+                                <button class="filter-button filter-button-inactive">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z">
+                                        </path>
+                                    </svg>
+                                    <span>Podcast</span>
+                                </button>
+                            </div>
+
+                            <!-- View Switcher -->
+                            <div class="view-switcher">
+                                <button class="view-btn view-btn-active" data-view="grid" title="Chế độ Lưới">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                        class="bi bi-grid-fill" viewBox="0 0 16 16">
+                                        <path
+                                            d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z" />
+                                    </svg>
+                                </button>
+                                <button class="view-btn" data-view="list" title="Chế độ Danh sách">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                        class="bi bi-view-list" viewBox="0 0 16 16">
+                                        <path
+                                            d="M3 4.5h10a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2m0 1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zM1 2a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13A.5.5 0 0 1 1 2m0 12a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 0 1h-13A.5.5 0 0 1 1 14" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="card-grid" id="series-grid-container">
+                            <%- include('../partials/card-series', { posts: posts }) %>
+                        </div>
+
+                        <div class="load-more-container">
+                            <button id="btn-load-more-series" class="load-more-button" data-type="series" data-page="2"
+                                style="padding: 10px 30px; background: #7986CB; color: white; border-radius: 12px; border: none; cursor: pointer; font-weight: 600;">
+                                Xem Thêm
+                            </button>
+                        </div>
+
+                    </section>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">Bài Viết Phổ Biến</h3>
+                            <div class="popular-posts-list">
+                                <% if (typeof popularPosts !=='undefined' && popularPosts.length> 0) { %>
+                                    <% popularPosts.forEach(post=> { %>
+                                        <div class="popular-post-card">
+                                            <div class="popular-card-image-container">
+                                                <a href="/series/<%= post.slug %>">
+                                                    <img class="popular-card-image" src="<%= post.thumbnail %>"
+                                                        alt="<%= post.title %>">
+                                                </a>
+                                                <% let catBadgeClass='bg-article' ; %>
+                                                    <% if (post.category==='Video' ) catBadgeClass='bg-video' ; %>
+                                                        <% if (post.category==='Podcast' ) catBadgeClass='bg-podcast' ;
+                                                            %>
+                                                            <span class="card-category-badge <%= catBadgeClass %>">
+                                                                <%= post.category || 'Bài Viết' %>
+                                                            </span>
+                                                            <span class="popular-card-read-time-badge">
+                                                                <svg class="icon-sm" fill="none" stroke="currentColor"
+                                                                    viewBox="0 0 24 24"
+                                                                    xmlns="http://www.w3.org/2000/svg">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                                    </path>
+                                                                </svg>
+                                                                <span>5 Mins Read</span>
+                                                            </span>
+                                            </div>
+                                            <div class="popular-card-content">
+                                                <div class="popular-card-meta">
+                                                    <span>
+                                                        <%= post.displayDate || (new
+                                                            Date(post.date).toLocaleDateString('vi-VN')) %>
+                                                    </span>
+                                                </div>
+                                                <h4 class="popular-card-title">
+                                                    <a href="/series/<%= post.slug %>">
+                                                        <%= post.title %>
+                                                    </a>
+                                                </h4>
+                                            </div>
+                                        </div>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <p>Chưa có bài viết phổ biến.</p>
+                                                <% } %>
+                            </div>
+                        </div>
+
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <%- include('../partials/footer') %>
+
+            <script type="module" src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"
+                integrity="sha256-FZsW7H2V5X9TGinSjjwYJ419Xka27I8XPDmWryGlWtw=" crossorigin="anonymous" defer></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const gridContainer = document.getElementById('series-grid-container');
+                    const loadMoreBtn = document.getElementById('btn-load-more-series');
+
+                    // --- View Switcher Logic ---
+                    const viewBtns = document.querySelectorAll('.view-btn');
+
+                    function setView(viewMode) {
+                        // 1. Toggle class
+                        if (viewMode === 'list') {
+                            gridContainer.classList.add('view-list');
+                        } else {
+                            gridContainer.classList.remove('view-list');
+                        }
+
+                        // 2. Update buttons
+                        viewBtns.forEach(btn => {
+                            if (btn.dataset.view === viewMode) {
+                                btn.classList.add('view-btn-active');
+                                btn.classList.remove('text-gray-400'); // Assuming inactive style
+                            } else {
+                                btn.classList.remove('view-btn-active');
+                                btn.classList.add('text-gray-400');
+                            }
+                        });
+
+                        // 3. Persist
+                        localStorage.setItem('seriesViewMode', viewMode);
+                    }
+
+                    // Init from localStorage
+                    const savedView = localStorage.getItem('seriesViewMode') || 'grid';
+                    setView(savedView);
+
+                    // Event listeners
+                    viewBtns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const mode = btn.dataset.view;
+                            setView(mode);
+                        });
+                    });
+
+                    let currentFilter = {
+                        type: 'series',
+                        page: 1,
+                        limit: 6,
+                        category: 'Tất Cả',
+                        dateRange: 'all',
+                        startDate: '',
+                        endDate: '',
+                        rating: '',
+                        sort: 'newest'
+                    };
+
+                    async function fetchSeries(isLoadMore = false) {
+                        let excludeSlugs = [];
+                        let pageToFetch = 1;
+
+                        if (isLoadMore) {
+                            // Collect currently displayed slugs to prevent duplicates
+                            const existingLinks = document.querySelectorAll('#series-grid-container a[href^="/series/"]');
+                            const seenSlugs = new Set();
+                            existingLinks.forEach(link => {
+                                const href = link.getAttribute('href');
+                                if (href) {
+                                    // Handle /series/slug
+                                    const parts = href.split('/series/');
+                                    if (parts.length > 1) {
+                                        const slug = parts[1].split('?')[0].split('#')[0];
+                                        if (slug) seenSlugs.add(slug);
+                                    }
+                                }
+                            });
+                            excludeSlugs = Array.from(seenSlugs);
+
+                            // If we have exclusions, request Page 1 of the remaining items
+                            if (excludeSlugs.length > 0) {
+                                pageToFetch = 1;
+                            } else {
+                                // Fallback to standard pagination if no items found
+                                pageToFetch = currentFilter.page + 1;
+                            }
+                        } else {
+                            pageToFetch = 1;
+                        }
+
+                        if (!isLoadMore) {
+                            gridContainer.innerHTML = '<div style="width:100%; text-align:center; padding: 40px; color: #666;">Đang tìm kiếm...</div>';
+                            if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+                        } else {
+                            if (loadMoreBtn) {
+                                loadMoreBtn.innerHTML = 'Đang tải...';
+                                loadMoreBtn.disabled = true;
+                            }
+                        }
+
+                        const params = new URLSearchParams({
+                            type: currentFilter.type,
+                            page: pageToFetch,
+                            limit: currentFilter.limit,
+                            category: currentFilter.category,
+                            dateRange: currentFilter.dateRange,
+                            rating: currentFilter.rating,
+                            sort: currentFilter.sort,
+                            startDate: currentFilter.startDate,
+                            endDate: currentFilter.endDate,
+                            exclude: excludeSlugs.join(',')
+                        });
+
+                        try {
+                            const response = await fetch(`/api/posts?${params.toString()}`);
+                            const data = await response.json();
+
+                            if (data.success) {
+                                if (!isLoadMore) {
+                                    gridContainer.innerHTML = '';
+                                    if (data.total === 0) {
+                                        gridContainer.innerHTML = '<div style="width:100%; text-align:center; padding: 40px;">Không tìm thấy bài viết nào phù hợp.</div>';
+                                    }
+                                }
+
+                                gridContainer.insertAdjacentHTML('beforeend', data.html);
+
+                                currentFilter.page = pageToFetch;
+
+                                if (loadMoreBtn) {
+                                    if (data.hasMore) {
+                                        loadMoreBtn.style.display = 'block';
+                                        loadMoreBtn.innerHTML = 'Xem Thêm';
+                                        loadMoreBtn.disabled = false;
+                                    } else {
+                                        loadMoreBtn.style.display = 'none';
+                                    }
+                                }
+
+                                if (window.initRadialMenus) {
+                                    window.initRadialMenus();
+                                }
+                                initShareButtons();
+                            }
+                        } catch (error) {
+                            console.error(error);
+                            if (!isLoadMore) gridContainer.innerHTML = '<div style="text-align:center;">Có lỗi xảy ra. Vui lòng thử lại.</div>';
+                            if (isLoadMore && loadMoreBtn) {
+                                loadMoreBtn.innerHTML = 'Thử lại';
+                                loadMoreBtn.disabled = false;
+                            }
+                        }
+                    }
+
+                    // --- Share Buttons Handling ---
+                    function initShareButtons() {
+                        const shareBtns = document.querySelectorAll('.share-action');
+                        shareBtns.forEach(btn => {
+                            // Avoid double binding
+                            if (btn.dataset.bound) return;
+                            btn.dataset.bound = true;
+
+                            btn.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                const platform = btn.dataset.platform;
+                                const slug = btn.dataset.slug;
+                                const title = btn.dataset.title;
+                                const url = `${window.location.origin}/series/${slug}`;
+
+                                switch (platform) {
+                                    case 'facebook':
+                                        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'width=600,height=400');
+                                        break;
+                                    case 'twitter':
+                                        window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank', 'width=600,height=400');
+                                        break;
+                                    case 'messenger':
+                                        const fbAppId = '1501202124127451'; // Thay bằng App ID thật của bạn
+                                        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                                        if (isMobile) {
+                                            window.location.href = `fb-messenger://share/?link=${encodeURIComponent(url)}`;
+                                        } else {
+                                            window.open(`https://www.facebook.com/dialog/send?link=${encodeURIComponent(url)}&app_id=${fbAppId}&redirect_uri=${encodeURIComponent(url)}`, '_blank', 'width=1100,height=600');
+                                        }
+                                        break;
+                                    case 'copy':
+                                        navigator.clipboard.writeText(url).then(() => {
+                                            alert('Đã sao chép liên kết: ' + url);
+                                        }).catch(() => {
+                                            console.error('Copy failed');
+                                        });
+                                        break;
+                                }
+                            });
+                        });
+                    }
+
+                    // Initial calls
+                    if (window.initRadialMenus) window.initRadialMenus();
+                    initShareButtons();
+
+                    const categoryBtns = document.querySelectorAll('.filter-button');
+                    categoryBtns.forEach(btn => {
+                        btn.addEventListener('click', function () {
+                            categoryBtns.forEach(b => {
+                                b.classList.remove('filter-button-active');
+                                b.classList.add('filter-button-inactive');
+                            });
+                            this.classList.add('filter-button-active');
+                            this.classList.remove('filter-button-inactive');
+
+                            const spanText = this.querySelector('span') ? this.querySelector('span').innerText : this.innerText;
+                            currentFilter.category = spanText.trim();
+                            fetchSeries(false);
+                        });
+                    });
+
+                    const filterMaps = [
+                        { key: 'dateRange', id: 'post-date' },
+                        { key: 'rating', id: 'rating' },
+                        { key: 'sort', id: 'sort-by' }
+                    ];
+
+                    filterMaps.forEach(map => {
+                        const el = document.getElementById(map.id);
+                        if (el) {
+                            el.addEventListener('change', (e) => {
+                                const val = e.target.value;
+                                currentFilter[map.key] = val;
+
+                                if (map.key === 'dateRange') {
+                                    const customDiv = document.getElementById('custom-date-range');
+                                    if (customDiv) {
+                                        customDiv.style.display = (val === 'custom') ? 'grid' : 'none';
+                                    }
+                                }
+
+                                fetchSeries(false);
+                            });
+                        }
+                    });
+
+                    const startInputs = document.querySelectorAll('input[name="start-date"]');
+                    const endInputs = document.querySelectorAll('input[name="end-date"]');
+
+                    function handleCustomDate() {
+                        let startVal = '';
+                        let endVal = '';
+                        startInputs.forEach(input => { if (input.value) startVal = input.value; });
+                        endInputs.forEach(input => { if (input.value) endVal = input.value; });
+
+                        if (startVal && endVal) {
+                            currentFilter.startDate = startVal;
+                            currentFilter.endDate = endVal;
+                            fetchSeries(false);
+                        }
+                    }
+
+                    [...startInputs, ...endInputs].forEach(input => {
+                        input.addEventListener('change', handleCustomDate);
+                    });
+
+                    if (loadMoreBtn) {
+                        loadMoreBtn.addEventListener('click', () => {
+                            fetchSeries(true);
+                        });
+                    }
+
+                    if (typeof Splide !== 'undefined') {
+                        const seriesCarousel = document.getElementById('series-carousel');
+                        if (seriesCarousel) {
+                            new Splide(seriesCarousel, {
+                                type: 'loop', perPage: 1, autoplay: true, interval: 5000,
+                                pauseOnHover: true, arrows: true, pagination: false,
+                                breakpoints: {
+                                    768: { pagination: true, arrows: false },
+                                    597: { pagination: true, arrows: false }
+                                }
+                            }).mount();
+                        }
+                    }
+                });
+            </script>
+            <script src="/js/radial-menu.js"></script>
+</body>
+
+</html>

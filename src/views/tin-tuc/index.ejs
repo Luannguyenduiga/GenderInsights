@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi-VN" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <meta name="description"
+        content="Cập nhật tin tức mới nhất về các dự án giáo dục, hoạt động cộng đồng và quan hệ đối tác báo chí của Gender Insights." />
+    <meta name="author" content="Gender Insights" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:site_name" content="Gender Insights" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://genderinsights.vercel.app/tin-tuc/" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Tin Tức & Hoạt Động Truyền Thông | Gender Insights" />
+    <meta property="og:description"
+        content="Cập nhật tin tức mới nhất về các dự án giáo dục, hoạt động cộng đồng và quan hệ đối tác báo chí của Gender Insights." />
+    <meta property="og:image" content="https://genderinsights.vercel.app/photos/brands/gender-insights.svg" />
+    <meta property="og:image:alt" content="Gender Insights" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tin Tức & Hoạt Động Truyền Thông | Gender Insights" />
+    <meta name="twitter:description"
+        content="Cập nhật tin tức mới nhất về các dự án giáo dục, hoạt động cộng đồng và quan hệ đối tác báo chí của Gender Insights." />
+    <meta name="twitter:image" content="https://genderinsights.vercel.app/photos/brands/gender-insights.svg" />
+    <meta name="google-site-verification" content="WYtNJAPGpG3GU15m7LDN27dg87rSi9SSYkL4o1Oc3LQ" />
+    <title>Tin Tức & Hoạt Động Truyền Thông | Gender Insights</title>
+    <link rel="preconnect" href="https://genderinsights.vercel.app/tin-tuc/" crossorigin />
+    <link rel="shortcut icon" href="https://genderinsights.vercel.app/photos/brands/gender-insights.ico"
+        type="image/x-icon" />
+    <link rel="canonical" href="https://genderinsights.vercel.app/tin-tuc/" />
+    <link rel="alternate" href="https://genderinsights.vercel.app/tin-tuc/" hreflang="vi-VN" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="preload" href="/fonts/Montserrat/Montserrat.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/fonts/index.css" />
+    <link rel="stylesheet" href="/css/components/bases.css" />
+    <link rel="stylesheet" href="/css/components/main.css" />
+    <link rel="stylesheet" href="/css/tin-tuc.css" />
+    <link rel="stylesheet" href="/css/components/radial-menu.css" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" />
+    </noscript>
+    <link rel="prefetch" href="https://genderinsights.vercel.app/" />
+    <link rel="prefetch" href="https://genderinsights.vercel.app/series/" />
+    <link rel="prefetch" href="https://genderinsights.vercel.app/kham-pha/" />
+    <link rel="prefetch" href="https://genderinsights.vercel.app/su-kien/" />
+    <link rel="prefetch" href="https://genderinsights.vercel.app/dien-dan/" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body,
+        input,
+        select,
+        button {
+            font-family: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+    </style>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Trang chủ",
+                "item": "https://genderinsights.vercel.app/"
+            }, {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Tin tức",
+                "item": "https://genderinsights.vercel.app/tin-tuc"
+            }]
+        }
+    </script>
+    <script>
+        const preferredTheme = ['light', 'dark'].includes(localStorage.theme) ? localStorage.theme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', preferredTheme);
+    </script>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <div class="news-container">
+                <% let topCards=[]; if (typeof popularPosts !=='undefined' && popularPosts.length> 0) {
+                    topCards = popularPosts.slice(0, 8);
+                    }
+
+                    let featuredPost = null;
+                    let mainList = [];
+                    if (typeof posts !== 'undefined' && posts.length > 0) {
+                    featuredPost = posts[0];
+                    mainList = posts.slice(1);
+                    }
+                    %>
+
+                    <!-- TOP CARDS SECTION (Popular) -->
+                    <% if (topCards.length> 0) { %>
+                        <section class="top-cards-section">
+                            <div class="splide top-cards-splide" aria-label="Popular Posts">
+                                <div class="splide__track">
+                                    <ul class="splide__list">
+                                        <% topCards.forEach(card=> { %>
+                                            <%
+                                                const seed = (card.slug || '').split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                                                const mockViews = 550 + (seed % 441);
+                                                const randomFloat = (Math.sin(seed) + 1) / 2;
+                                                let mockRating = 4.5 + (randomFloat * 0.5); 
+                                                mockRating = Math.round(mockRating * 10) / 10;
+                                                if (mockRating > 5) mockRating = 5;
+                                                const mockTotalRatings = Math.floor(mockViews / 10) + (seed % 50);
+                                            %>
+                                            <li class="splide__slide">
+                                                <div class="top-card-horizontal">
+                                                    <div class="top-card-img-wrapper">
+                                                        <% let badgeColor='#0066CC' ; // Default Blue const
+                                                            catUpper=(card.category || '' ).toUpperCase(); if
+                                                            (catUpper==='GENDER INSIGHTS' ) badgeColor='#D66D75' ; else
+                                                            if (catUpper==='TRUYỀN THÔNG' ) badgeColor='#95A5A6' ; else
+                                                            if (catUpper==='ĐỐI TÁC' ) badgeColor='#758CA3' ; %>
+                                                            <div class="top-card-badge"
+                                                                style="background-color: <%= badgeColor %>;">
+                                                                <%= card.category || 'BÀI VIẾT' %>
+                                                            </div>
+                                                            <% if (card.thumbnail) { %>
+                                                                <img src="<%= card.thumbnail %>"
+                                                                    alt="<%= card.title %>">
+                                                                <% } else { %>
+                                                                    <div class="top-card-placeholder">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                            width="32" height="32" fill="#ccc"
+                                                                            viewBox="0 0 16 16">
+                                                                            <path
+                                                                                d="M.002 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2zm1 9v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12zm5-6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                                                                        </svg>
+                                                                    </div>
+                                                                    <% } %>
+                                                    </div>
+                                                    <div class="top-card-content-wrapper">
+                                                        <div class="top-card-date-row">
+                                                            <span class="date-item">
+                                                                <%= card.displayDate || card.date %>
+                                                            </span>
+                                                        </div>
+
+                                                        <h3 class="top-card-title-h">
+                                                            <a href="/tin-tuc/<%= card.slug %>">
+                                                                <%= card.title %>
+                                                            </a>
+                                                        </h3>
+
+                                                        <div class="top-card-views-row">
+                                                            <div class="meta-item">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="14"
+                                                                    height="14" fill="currentColor" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
+                                                                    <path
+                                                                        d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
+                                                                </svg>
+                                                                <span>
+                                                                    <%= mockViews %> lượt xem
+                                                                </span>
+                                                            </div>
+                                                            <div
+                                                                class="share-wrapper slide-share-wrapper top-card-share">
+                                                                <button
+                                                                    class="share-icon share-action slide-share-button"
+                                                                    title="Chia sẻ">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                        height="16" fill="currentColor"
+                                                                        viewBox="0 0 512 512">
+                                                                        <path
+                                                                            d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z" />
+                                                                    </svg>
+                                                                </button>
+                                                                <div class="radial-share-menu">
+                                                                    <div class="radial-backdrop"></div>
+                                                                    <div class="radial-track">
+                                                                        <a href="#" class="share-item share-action"
+                                                                            data-platform="facebook"
+                                                                            data-slug="<%= card.slug %>"
+                                                                            data-title="<%= card.title %>"
+                                                                            title="Facebook">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                                                width="16" height="16"
+                                                                                fill="currentColor"
+                                                                                class="bi bi-facebook"
+                                                                                viewBox="0 0 16 16">
+                                                                                <path
+                                                                                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                                                                            </svg>
+                                                                        </a>
+                                                                        <a href="#" class="share-item share-action"
+                                                                            data-platform="messenger"
+                                                                            data-slug="<%= card.slug %>"
+                                                                            data-title="<%= card.title %>"
+                                                                            title="Messenger">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                                                width="16" height="16"
+                                                                                fill="currentColor"
+                                                                                class="bi bi-messenger"
+                                                                                viewBox="0 0 16 16">
+                                                                                <path
+                                                                                    d="M0 7.76C0 3.301 3.493 0 8 0s8 3.301 8 7.76-3.493 7.76-8 7.76c-.81 0-1.586-.107-2.316-.307a.64.64 0 0 0-.427.03l-1.588.702a.64.64 0 0 1-.898-.566l-.044-1.423a.64.64 0 0 0-.215-.456C.956 12.108 0 10.092 0 7.76m5.546-1.459-2.35 3.728c-.225.358.214.761.551.506l2.525-1.916a.48.48 0 0 1 .578-.002l1.869 1.402a1.2 1.2 0 0 0 1.735-.32l2.35-3.728c.226-.358-.214-.761-.551-.506L9.728 7.381a.48.48 0 0 1-.578.002L7.281 5.98a1.2 1.2 0 0 0-1.735.32z" />
+                                                                            </svg>
+                                                                        </a>
+                                                                        <a href="#" class="share-item share-action"
+                                                                            data-platform="twitter"
+                                                                            data-slug="<%= card.slug %>"
+                                                                            data-title="<%= card.title %>"
+                                                                            title="Twitter">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                                                width="16" height="16"
+                                                                                fill="currentColor"
+                                                                                class="bi bi-twitter-x"
+                                                                                viewBox="0 0 16 16">
+                                                                                <path
+                                                                                    d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                                                                            </svg>
+                                                                        </a>
+                                                                        <a href="#" class="share-item share-action"
+                                                                            data-platform="copy"
+                                                                            data-slug="<%= card.slug %>"
+                                                                            data-title="<%= card.title %>" title="Copy">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                                                width="16" height="16"
+                                                                                fill="currentColor" class="bi bi-copy"
+                                                                                viewBox="0 0 16 16">
+                                                                                <path fill-rule="evenodd"
+                                                                                    d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
+                                                                            </svg>
+                                                                        </a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <% }) %>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+                        <% } %>
+
+                            <!-- FEATURED ARTICLE -->
+                            <% if (featuredPost) { %>
+                                <%
+                                    const fSeed = (featuredPost.slug || '').split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                                    const fMockViews = 550 + (fSeed % 441);
+                                    const fRandomFloat = (Math.sin(fSeed) + 1) / 2;
+                                    let fMockRating = 4.5 + (fRandomFloat * 0.5); 
+                                    fMockRating = Math.round(fMockRating * 10) / 10;
+                                    if (fMockRating > 5) fMockRating = 5;
+                                    const fMockTotalRatings = Math.floor(fMockViews / 10) + (fSeed % 50);
+                                %>
+                                <section class="featured-article-section">
+                                    <div class="featured-article-container">
+                                        <div class="featured-image-container">
+                                            <div class="featured-category-badge">
+                                                <%= featuredPost.category || 'NỔI BẬT' %>
+                                            </div>
+                                            <div class="featured-date-badge">
+                                                <%= featuredPost.displayDate || featuredPost.date %>
+                                            </div>
+                                            <% if (featuredPost.thumbnail) { %>
+                                                <img src="<%= featuredPost.thumbnail %>" alt="<%= featuredPost.title %>"
+                                                    class="featured-img">
+                                                <% } else { %>
+                                                    <div class="featured-image-placeholder">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
+                                                            fill="#ccc" viewBox="0 0 16 16">
+                                                            <path
+                                                                d="M.002 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2zm1 9v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12zm5-6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                                                        </svg>
+                                                    </div>
+                                                    <% } %>
+                                        </div>
+                                        <div class="featured-content">
+                                            <div class="featured-meta-row">
+                                                <span class="featured-views">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                        fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+                                                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
+                                                        <path
+                                                            d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
+                                                    </svg>
+                                                    <%= fMockViews %> lượt xem
+                                                </span>
+                                                <span class="meta-sep">/</span>
+                                                <div class="featured-rating">
+                                                    <div class="star-rating-container">
+                                                        <% for(let i=1; i<=5; i++) { %>
+                                                            <% if (i <= Math.floor(fMockRating)) { %>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#fbbf24" class="icon-sm" viewBox="0 0 16 16">
+                                                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                                </svg>
+                                                            <% } else if (i === Math.ceil(fMockRating) && fMockRating % 1 >= 0.3) { %>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="icon-sm">
+                                                                    <defs>
+                                                                        <linearGradient id="half-star-featured-<%= featuredPost.slug %>-<%= i %>">
+                                                                            <stop offset="50%" stop-color="#fbbf24"/>
+                                                                            <stop offset="50%" stop-color="#e5e7eb"/>
+                                                                        </linearGradient>
+                                                                    </defs>
+                                                                    <path fill="url(#half-star-featured-<%= featuredPost.slug %>-<%= i %>)" d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                                </svg>
+                                                            <% } else { %>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#e5e7eb" class="icon-sm" viewBox="0 0 16 16">
+                                                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                                </svg>
+                                                            <% } %>
+                                                        <% } %>
+                                                    </div>
+                                                    <span class="rating-count">(<%= fMockTotalRatings %>)
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <h1 class="featured-title">
+                                                <a href="/tin-tuc/<%= featuredPost.slug %>">
+                                                    <%= featuredPost.title %>
+                                                </a>
+                                            </h1>
+
+                                            <p class="featured-description">
+                                                <%= featuredPost.description %>
+                                            </p>
+
+                                            <div class="featured-actions">
+                                                <a href="/tin-tuc/<%= featuredPost.slug %>" class="btn-read-more">
+                                                    Đọc bài viết
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                        fill="currentColor" class="bi bi-arrow-right-short"
+                                                        viewBox="0 0 16 16">
+                                                        <path fill-rule="evenodd"
+                                                            d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8" />
+                                                    </svg>
+                                                </a>
+
+                                                <div class="share-wrapper slide-share-wrapper"
+                                                    style="position: relative;">
+                                                    <button
+                                                        class="share-icon share-action card-share-button btn-icon-only slide-share-button"
+                                                        title="Chia sẻ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                            fill="currentColor" viewBox="0 0 512 512">
+                                                            <path
+                                                                d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z" />
+                                                        </svg>
+                                                    </button>
+                                                    <!-- Radial Menu Reused -->
+                                                    <div class="radial-share-menu">
+                                                        <div class="radial-backdrop"></div>
+                                                        <div class="radial-track">
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="facebook"
+                                                                data-slug="<%= featuredPost.slug %>"
+                                                                data-title="<%= featuredPost.title %>">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor"
+                                                                    class="bi bi-facebook" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                                                                </svg>
+                                                            </a>
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="messenger"
+                                                                data-slug="<%= featuredPost.slug %>"
+                                                                data-title="<%= featuredPost.title %>">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor"
+                                                                    class="bi bi-messenger" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M0 7.76C0 3.301 3.493 0 8 0s8 3.301 8 7.76-3.493 7.76-8 7.76c-.81 0-1.586-.107-2.316-.307a.64.64 0 0 0-.427.03l-1.588.702a.64.64 0 0 1-.898-.566l-.044-1.423a.64.64 0 0 0-.215-.456C.956 12.108 0 10.092 0 7.76m5.546-1.459-2.35 3.728c-.225.358.214.761.551.506l2.525-1.916a.48.48 0 0 1 .578-.002l1.869 1.402a1.2 1.2 0 0 0 1.735-.32l2.35-3.728c.226-.358-.214-.761-.551-.506L9.728 7.381a.48.48 0 0 1-.578.002L7.281 5.98a1.2 1.2 0 0 0-1.735.32z" />
+                                                                </svg>
+                                                            </a>
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="twitter"
+                                                                data-slug="<%= featuredPost.slug %>"
+                                                                data-title="<%= featuredPost.title %>">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor"
+                                                                    class="bi bi-twitter-x" viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                                                                </svg>
+                                                            </a>
+                                                            <a href="#" class="share-item share-action"
+                                                                data-platform="copy"
+                                                                data-slug="<%= featuredPost.slug %>"
+                                                                data-title="<%= featuredPost.title %>">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                    height="16" fill="currentColor" class="bi bi-copy"
+                                                                    viewBox="0 0 16 16">
+                                                                    <path fill-rule="evenodd"
+                                                                        d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z" />
+                                                                </svg>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <% } %>
+
+                                    <div class="main-content-wrapper">
+                                        <section class="article-grid-section">
+                                            <div class="article-grid" id="news-grid-container">
+                                                <% if (mainList.length> 0) { %>
+                                                    <%- include('../partials/card-news', { posts: mainList }) %>
+                                                        <% } else { %>
+                                                            <p style="text-align:center; width:100%;">Không có tin tức
+                                                                nào
+                                                                khác.</p>
+                                                            <% } %>
+                                            </div>
+
+                                            <div class="load-more-container">
+                                                <button id="btn-load-more-news" class="btn-load-more" data-type="news"
+                                                    data-page="3">
+                                                    Xem Thêm
+                                                </button>
+                                            </div>
+                                        </section>
+                                    </div>
+            </div>
+        </main>
+        <%- include('../partials/footer') %>
+
+            <script src="/js/radial-menu.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    // Init Splide
+                    const splideEl = document.querySelector('.top-cards-splide');
+                    if (splideEl) {
+                        new Splide(splideEl, {
+                            perPage: 4,
+                            gap: '1.5rem',
+                            arrows: false,
+                            pagination: true,
+                            snap: true,
+                            breakpoints: {
+                                1200: { perPage: 3 },
+                                900: { perPage: 2 },
+                                600: { perPage: 1, gap: '1rem' }
+                            }
+                        }).mount();
+
+                        // Initial animation for cards
+                        const cards = document.querySelectorAll('.top-card-horizontal');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('visible');
+                            }, index * 100);
+                        });
+                    }
+
+                    const gridContainer = document.getElementById('news-grid-container');
+                    const loadMoreBtn = document.getElementById('btn-load-more-news');
+                    let currentPage = 3;
+
+                    async function loadMore() {
+                        loadMoreBtn.innerText = 'Đang tải...';
+                        loadMoreBtn.disabled = true;
+
+                        try {
+                            // Assuming API handles type=news and returns appropriate HTML
+                            const res = await fetch(`/api/posts?type=news&page=${currentPage}&limit=6`);
+                            const data = await res.json();
+
+                            if (data.success) {
+                                if (data.html) {
+                                    gridContainer.insertAdjacentHTML('beforeend', data.html);
+                                }
+
+                                if (data.hasMore) {
+                                    currentPage++;
+                                    loadMoreBtn.innerText = 'Xem Thêm';
+                                    loadMoreBtn.disabled = false;
+                                } else {
+                                    loadMoreBtn.style.display = 'none';
+                                }
+
+                                if (window.initRadialMenus) window.initRadialMenus();
+                            } else {
+                                loadMoreBtn.innerText = 'Thử lại';
+                                loadMoreBtn.disabled = false;
+                            }
+                        } catch (e) {
+                            console.error(e);
+                            loadMoreBtn.innerText = 'Thử lại';
+                            loadMoreBtn.disabled = false;
+                        }
+                    }
+
+                    if (loadMoreBtn) {
+                        loadMoreBtn.addEventListener('click', loadMore);
+                    }
+
+                    if (window.initRadialMenus) window.initRadialMenus();
+                });
+            </script>
+</body>
+
+</html>
